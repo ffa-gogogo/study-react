@@ -9,8 +9,8 @@ import {
 } from "./utils";
 import VictoryModal from "./VictoryModal";
 import "./game.less";
-import img1Url from "./img1.jpg";
-import img2Url from "./img2.jpg";
+import img1Url from "./heart.png";
+import img2Url from "./img3.jpg";
 
 interface Props {
   difficulty: Difficulty;
