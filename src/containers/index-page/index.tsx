@@ -157,6 +157,20 @@ const HomePage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <div
+              className="game-card luckly-card"
+              onClick={() => navigate("/2027")}
+            >
+              <div className="card-inner">
+                <div className="card-front">
+                  <div className="card-icon">♥</div>
+                  <h3 className="game-name">心动密室</h3>
+                  <p className="game-description">第一道门已开启2027.06.10</p>
+                  <div className="card-hint">点击进入 →</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
