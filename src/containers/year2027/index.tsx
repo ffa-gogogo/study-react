@@ -13,8 +13,9 @@ import {
   LevelToast,
   PasswordLock,
   TopBar,
+  YearPhoto,
 } from "./game/components";
-import { LEVEL_META, type LevelId } from "./game/config";
+import { LEVEL_META, PASSWORD, type LevelId } from "./game/config";
 import { getCurrentLevel, isFinaleUnlocked, useGameEngine } from "./game/engine";
 import {
   PhotoWallLevel,
@@ -39,6 +40,8 @@ const Year2027 = () => {
   const toastTimer = useRef<number | null>(null);
   const currentLevel = getCurrentLevel(state);
   const birthdayCollected = state.clues.includes("birthday-card");
+  const yearCollected = state.clues.includes("photo-back");
+  const cluesReady = birthdayCollected && yearCollected;
   const allDone = isFinaleUnlocked(state);
 
   useEffect(() => {
@@ -104,27 +107,40 @@ const Year2027 = () => {
                   和一句等你亲手打开的话。
                 </p>
 
-                <BirthdayCard
-                  collected={birthdayCollected}
-                  onCollect={() => actions.collectClue("birthday-card")}
-                />
+                <div className="es-clue-cards">
+                  <BirthdayCard
+                    collected={birthdayCollected}
+                    onCollect={() => actions.collectClue("birthday-card")}
+                  />
+                  <YearPhoto
+                    collected={yearCollected}
+                    onCollect={() => actions.collectClue("photo-back")}
+                  />
+                </div>
 
                 <div className="es-progress-line">
                   <span className={birthdayCollected ? "done" : ""} />
-                  <span className={state.completedLevels.length > 0 ? "done" : ""} />
+                  <span className={yearCollected ? "done" : ""} />
+                  <span className={state.completedLevels.includes("password") ? "done" : ""} />
                   <span className={allDone ? "done" : ""} />
                   <p>
                     {allDone
                       ? "五道门全部解开 · 终章已开启"
-                      : birthdayCollected
-                        ? "已找到线索 · 去开第一道门吧"
-                        : "第一步 · 找到生日卡"}
+                      : cluesReady
+                        ? "两张线索齐了 · 密码盘已通电"
+                        : birthdayCollected
+                          ? "还差一张 · 找找旧照片背面"
+                          : yearCollected
+                            ? "还差一张 · 找找生日卡"
+                            : "第一步 · 找齐两张线索卡"}
                   </p>
                 </div>
               </div>
 
               <div className="es-hero-panel">
                 <PasswordLock
+                  cluesReady={cluesReady}
+                  expectedLength={PASSWORD.length}
                   hintLevel={state.hintLevel}
                   wrongAttempts={state.wrongAttempts}
                   onSuccess={() => handleComplete("password")}

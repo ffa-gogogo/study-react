@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  BIRTH_YEAR_TEXT,
   BIRTHDAY_TEXT,
   CLUE_ITEMS,
   HINTS,
@@ -92,7 +93,36 @@ export function BirthdayCard({ collected, onCollect }: BirthdayCardProps) {
   );
 }
 
+interface YearPhotoProps {
+  collected: boolean;
+  onCollect: () => void;
+}
+
+export function YearPhoto({ collected, onCollect }: YearPhotoProps) {
+  return (
+    <button
+      type="button"
+      className={`es-birthday-card es-year-photo ${collected ? "collected" : ""}`}
+      onClick={() => {
+        if (!collected) {
+          playClick();
+          onCollect();
+        }
+      }}
+    >
+      <span className="es-card-tape" />
+      <span className="es-card-label">一张旧照片的背面</span>
+      <span className="es-card-date">{BIRTH_YEAR_TEXT}</span>
+      <span className="es-card-foot">
+        {collected ? "已收进线索本 ✓" : "翻过来看看 · 收进线索本"}
+      </span>
+    </button>
+  );
+}
+
 interface PasswordLockProps {
+  cluesReady: boolean;
+  expectedLength: number;
   hintLevel: number;
   wrongAttempts: number;
   onSuccess: () => void;
@@ -101,6 +131,8 @@ interface PasswordLockProps {
 }
 
 export function PasswordLock({
+  cluesReady,
+  expectedLength,
   hintLevel,
   wrongAttempts,
   onSuccess,
@@ -121,7 +153,7 @@ export function PasswordLock({
     if (status === "success") return;
     playClick();
     setStatus("idle");
-    setCode((prev) => (prev.length < 4 ? prev + digit : prev));
+    setCode((prev) => (prev.length < expectedLength ? prev + digit : prev));
   };
 
   const remove = () => {
@@ -138,7 +170,7 @@ export function PasswordLock({
   };
 
   const submit = () => {
-    if (code.length !== 4 || status === "success") return;
+    if (code.length !== expectedLength || status === "success" || !cluesReady) return;
     if (code === PASSWORD) {
       playSuccess();
       setStatus("success");
@@ -167,11 +199,17 @@ export function PasswordLock({
       </div>
 
       <p className="es-lock-desc">
-        门上刻着一行小字：<em>“记住那天，就能打开以后。”</em>
+        门上刻着一行小字：<em>“把年份和那天合起来，才能打开以后。”</em>
       </p>
 
+      {!cluesReady && (
+        <p className="es-lock-locked-note">
+          密码盘还没通电。先把「生日卡」和「旧照片背面」都收进线索本。
+        </p>
+      )}
+
       <div className={`es-code-slots ${status === "wrong" ? "shake" : ""}`}>
-        {[0, 1, 2, 3].map((i) => (
+        {Array.from({ length: expectedLength }, (_, i) => i).map((i) => (
           <span key={i} className={`es-slot ${code[i] ? "filled" : ""}`}>
             {code[i] ?? ""}
           </span>
@@ -180,17 +218,36 @@ export function PasswordLock({
 
       <div className="es-keypad">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
-          <button key={digit} type="button" onClick={() => append(digit)}>
+          <button
+            key={digit}
+            type="button"
+            onClick={() => append(digit)}
+            disabled={!cluesReady}
+          >
             {digit}
           </button>
         ))}
-        <button type="button" className="es-key-fn" onClick={clear}>
+        <button
+          type="button"
+          className="es-key-fn"
+          onClick={clear}
+          disabled={!cluesReady}
+        >
           重输
         </button>
-        <button type="button" onClick={() => append("0")}>
+        <button
+          type="button"
+          onClick={() => append("0")}
+          disabled={!cluesReady}
+        >
           0
         </button>
-        <button type="button" className="es-key-fn" onClick={remove}>
+        <button
+          type="button"
+          className="es-key-fn"
+          onClick={remove}
+          disabled={!cluesReady}
+        >
           删除
         </button>
       </div>
@@ -199,7 +256,7 @@ export function PasswordLock({
         type="button"
         className={`es-primary-btn ${status === "success" ? "done" : ""}`}
         onClick={submit}
-        disabled={code.length !== 4 || status === "success"}
+        disabled={!cluesReady || code.length !== expectedLength || status === "success"}
       >
         {status === "success"
           ? "门已经打开了"
@@ -226,7 +283,7 @@ export function PasswordLock({
       </div>
 
       {wrongAttempts >= 2 && hintLevel === 0 && (
-        <p className="es-whisper">小声提醒：生日卡上的数字，好像能写成四位。</p>
+        <p className="es-whisper">小声提醒：年份后两位 + 月日四位，一共六位。</p>
       )}
     </section>
   );

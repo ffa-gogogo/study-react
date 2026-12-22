@@ -4,6 +4,7 @@ import { LEVEL_ORDER, type LevelId } from "./config";
 export type SceneId = "entrance" | "finale";
 export type ClueId =
   | "birthday-card"
+  | "photo-back"
   | "lock-note"
   | "photo-clue"
   | "spot-clue"

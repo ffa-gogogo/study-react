@@ -17,7 +17,7 @@ export const LEVEL_META: Record<
     title: "生日密码锁",
     subtitle: "从那天开始",
     eyebrow: "第一道门",
-    description: "门上刻着一行小字：记住那天，就能打开以后。",
+    description: "门上刻着一行小字：把年份和那天合起来，才能打开以后。",
   },
   photo: {
     index: 2,
@@ -49,12 +49,13 @@ export const LEVEL_META: Record<
   },
 };
 
-export const PASSWORD = "0610";
+export const PASSWORD = "990610";
+export const BIRTH_YEAR_TEXT = "1999 年";
 export const BIRTHDAY_TEXT = "6 月 10 日";
 
 export const HINTS = [
-  "门锁的密码，藏在一个你很熟悉的日子里。",
-  "是生日那天的「月份 + 日期」，一共四位。",
+  "密码不在一张卡片上。先找齐生日卡和那张旧照片的背面。",
+  "六位数字：年份后两位 + 月份两位 + 日期两位。",
   `答案就是 ${PASSWORD}，试试看。`,
 ] as const;
 
@@ -85,7 +86,12 @@ export const CLUE_ITEMS = [
   {
     id: "birthday-card" as const,
     title: "生日卡",
-    content: `${BIRTHDAY_TEXT} —— 第一道门的密码就藏在这里。`,
+    content: `${BIRTHDAY_TEXT} —— 密码的后四位藏在这里。`,
+  },
+  {
+    id: "photo-back" as const,
+    title: "旧照片背面",
+    content: `${BIRTH_YEAR_TEXT} —— 密码的前两位，是这一年的后两位。`,
   },
   {
     id: "lock-note" as const,

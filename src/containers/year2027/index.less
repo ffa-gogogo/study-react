@@ -260,6 +260,40 @@
   color: #8c7286;
 }
 
+.es-clue-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  > * {
+    width: 100%;
+  }
+}
+
+.es-year-photo {
+  background: #f7f2ff;
+  color: #43335c;
+  transform: rotate(2deg);
+
+  &:hover:not(.collected) {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .es-card-date {
+    color: #7b5bd6;
+    font-size: 27px;
+  }
+
+  .es-card-label,
+  .es-card-foot {
+    color: #8a7aa6;
+  }
+
+  .es-card-tape {
+    background: rgba(183, 164, 255, 0.7);
+  }
+}
+
 .es-progress-line {
   position: relative;
   display: flex;
@@ -349,10 +383,21 @@
   }
 }
 
+.es-lock-locked-note {
+  margin: -6px 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 212, 121, 0.12);
+  border: 1px dashed rgba(255, 212, 121, 0.42);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ffd479;
+}
+
 .es-code-slots {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
 
   &.shake {
     animation: es-shake 0.45s ease;
@@ -362,12 +407,12 @@
 .es-slot {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 68px;
+  width: 52px;
+  height: 62px;
   border-radius: 12px;
   border: 1px solid var(--es-line);
   background: rgba(255, 255, 255, 0.07);
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 700;
   color: #fff;
 
@@ -393,13 +438,19 @@
     cursor: pointer;
     transition: all 0.16s ease;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.18);
       transform: translateY(-1px);
     }
 
-    &:active {
+    &:active:not(:disabled) {
       transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      transform: none;
     }
 
     &.es-key-fn {
@@ -1233,13 +1284,17 @@
   }
 
   .es-slot {
-    width: 48px;
-    height: 58px;
-    font-size: 24px;
+    width: 42px;
+    height: 52px;
+    font-size: 20px;
   }
 
   .es-code-slots {
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .es-clue-cards {
+    grid-template-columns: 1fr;
   }
 
   .es-future-grid {

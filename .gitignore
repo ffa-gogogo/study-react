@@ -10,6 +10,12 @@ lerna-debug.log*
 node_modules
 *.local
 
+# 按单交付产物
+delivery/
+deliveries/
+.delivery-tmp/
+release/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
